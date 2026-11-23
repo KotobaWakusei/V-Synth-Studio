@@ -217,7 +217,7 @@ function Appearance({
                         >
               <span className="choice-head">
                 <span className="choice-label">{themeOption.label}</span>
-                  {theme === t.id && <Chip tone="accent">已选</Chip>}
+                  {theme === themeOption.id && <Chip tone="accent">已选</Chip>}
               </span>
                             <span className="choice-desc">{themeOption.desc}</span>
                         </button>
