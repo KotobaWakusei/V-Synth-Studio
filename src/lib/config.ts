@@ -70,8 +70,9 @@ export function getConfig(): AppConfig {
  * ⚠️ 回调里只读 `getConfig()` 做派生（`useGlass` 的等级就是这样的），不要在这里
  * 再 `saveConfig` —— 会在 `emit()` 里递归。
  */
-export function onConfigChange(cb: () => void): void {
+export function onConfigChange(cb: () => void): () => void {
     listeners.add(cb)
+    return () => { listeners.delete(cb) }
 }
 
 /** 界面上报错的地方（App 挂载时接上 toast）。没接就只进控制台。 */
